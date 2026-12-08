@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Answer Grader · Nofollow East Lab</title>
+<meta name="description" content="Paste an answer and see how easy it is for an AI to quote. Free, runs in your browser.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800..900&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{--k:#000501;--t:#36817F;--tint:#84cfcc;--l:rgba(255,255,255,.16);--dim:rgba(255,255,255,.62);--warn:#e08a5c;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--k);color:#fff;font:400 16px/1.5 Inter,system-ui,sans-serif;padding:0 max(16px,4vw)}
+.w{max-width:1100px;margin:0 auto;padding:48px 0 40px}
+.m{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--t)}
+h1{font:900 clamp(32px,5.5vw,64px)/1 Archivo,Impact,sans-serif;font-stretch:125%;text-transform:uppercase;margin:12px 0}
+p.lead{color:var(--dim);font-size:18px;max-width:680px;margin:0 0 24px}
+label{display:block;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:14px 0 6px}
+textarea{width:100%;font:400 16px/1.6 Inter,sans-serif;color:#fff;background:transparent;border:1px solid var(--l);padding:12px;border-radius:0;min-height:190px;resize:vertical}
+textarea:focus-visible,button:focus-visible{outline:2px solid var(--tint);outline-offset:2px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+@media(max-width:860px){.g{grid-template-columns:1fr}}.g>*{min-width:0}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+button{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#fff;background:none;border:1px solid var(--l);padding:10px 14px;cursor:pointer}
+button:hover{border-color:var(--t)}
+.card{border:1px solid var(--l);padding:18px;background:#020807}
+.gauge{text-align:center}
+.gauge svg{width:230px;max-width:100%}
+.gauge .n{font:900 56px/1 Archivo,Impact,sans-serif;font-stretch:125%;margin-top:-52px;font-variant-numeric:tabular-nums}
+.gauge .v{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;margin-top:6px}
+.ck{display:grid;grid-template-columns:22px 1fr auto;gap:10px;padding:12px 0;border-top:1px solid var(--l);align-items:start}
+.ck:first-child{border-top:0}
+.ck .i{font:700 14px var(--mono)}.ck b{font-weight:600}.ck p{margin:2px 0 0;color:var(--dim);font-size:14px}
+.ck .s{font:500 12px var(--mono);color:var(--dim);white-space:nowrap}
+.p{color:var(--tint)}.h{color:#e0b878}.f{color:var(--warn)}
+.hl{font-size:16px;line-height:1.75;white-space:pre-wrap;word-break:break-word}
+mark{padding:0 2px;color:#fff}mark.fl{background:rgba(224,138,92,.35)}mark.nu{background:rgba(132,207,204,.3)}mark.vg{background:none;border-bottom:2px solid #e0b878}
+.lg{display:flex;gap:14px;flex-wrap:wrap;font:500 11px var(--mono);color:var(--dim);margin-top:10px}
+.lg i{display:inline-block;width:10px;height:10px;margin-right:6px}
+.q{border-left:2px solid var(--t);padding:4px 0 4px 14px;margin-top:10px;font-size:17px}
+h2{font:900 clamp(18px,2.2vw,24px)/1.1 Archivo,Impact,sans-serif;font-stretch:125%;text-transform:uppercase;margin:0 0 10px}
+.dim{color:var(--dim);font-size:14px}a{color:var(--tint)}
+footer{border-top:1px solid var(--l);margin-top:30px;padding-top:20px;font:500 12px var(--mono);color:var(--dim)}
+@media(prefers-reduced-motion:reduce){.arc{transition:none!important}}
+</style></head><body><div class="w">
+<div class="m">Nofollow East Lab · Tool</div>
+<h1>Answer grader</h1>
+<p class="lead">AI assistants quote passages that answer the question fast and stand on their own. Paste an answer and see how quotable it is, and what to fix.</p>
+<div class="g"><div>
+<label for="t" style="margin-top:0">Your answer or paragraph</label>
+<textarea id="t" spellcheck="true"></textarea>
+<div class="bar"><button id="e1">Try a weak example</button><button id="e2">Try a stronger example</button><button id="cl">Clear</button></div>
+<div class="dim" id="wc"></div>
+<div class="card" style="margin-top:16px"><h2>Most quotable sentence</h2><div class="q" id="bq">Paste some text to see it.</div></div>
+</div>
+<div>
+<div class="card gauge"><svg viewBox="0 0 120 70" aria-hidden="true"><path d="M10 62 A50 50 0 0 1 110 62" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="9"/><path class="arc" id="arc" d="M10 62 A50 50 0 0 1 110 62" fill="none" stroke="#84cfcc" stroke-width="9" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" style="transition:stroke-dashoffset .6s,stroke .3s"/></svg><div class="n" id="sc" aria-live="polite">–</div><div class="v" id="vd">Waiting for text</div></div>
+<div class="card" style="margin-top:12px" id="ch"></div>
+</div></div>
+<div class="card" style="margin-top:24px"><h2>Your text, marked up</h2><div class="hl" id="hl"></div><div class="lg"><span><i style="background:rgba(224,138,92,.6)"></i>Fluff or hedging</span><span><i style="background:rgba(132,207,204,.6)"></i>Specific number</span><span><i style="border-bottom:2px solid #e0b878;height:8px"></i>Vague sentence start</span></div></div>
+<p class="dim" style="margin-top:22px">How to read this: the score is a rule-of-thumb checklist based on common answer-engine writing advice (lead with the answer, be specific, make each passage stand alone). It is not a measure of how any particular AI ranks or cites a page, and a high score does not guarantee a citation. Use it to spot weak writing, not as a verdict. Your text stays in your browser.</p>
+<footer>Part of the Nofollow East Lab · MIT license</footer></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const W1="Choosing a CRM for a small sales team comes down to three things: price, setup time and how many people use it. HubSpot's free plan covers up to 2 users, Pipedrive starts at about $15 per user per month, and Zoho CRM has a free tier for 3 users. Pick the one your team can set up in a day, because a CRM nobody opens is worth nothing.";
+const W0="In today's fast-paced business world, it is very important to think about many different factors when it comes to choosing the best CRM solution for your team. There are a lot of really great options out there, and it might be a good idea to perhaps look at several of them. This can help you find a seamless, best-in-class platform that is truly innovative and could potentially make things a lot easier.";
+const FL=['very','really','truly','extremely','quite','just','basically','actually','perhaps','maybe','might','could potentially','potentially','a lot of','a lot','many different','in order to','it is important to','it is worth noting','needless to say','in today\'s','fast-paced','world-class','best-in-class','cutting-edge','state-of-the-art','innovative','seamless','robust','leading','revolutionary','game-changing','solutions','synergy','when it comes to','at the end of the day','it goes without saying'];
+const FLRX=new RegExp('(?<![A-Za-z])('+FL.map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).sort((a,b)=>b.length-a.length).join('|')+')(?![A-Za-z])','gi');
+const VG=/^(it|this|that|they|these|those|he|she|there|such|which)\b/i;
+const OPEN=/^(in today|when it comes|many people|have you ever|are you|did you know|welcome|let's|let us|if you're|if you are|as we all know|in the world of|it is important)/i;
+const sents=t=>(t.replace(/\s+/g,' ').trim().match(/[^.!?]+[.!?]+(?=\s|$)|[^.!?]+$/g)||[]).map(x=>x.trim()).filter(Boolean);
+const wc=s=>(s.match(/[A-Za-z0-9$%][A-Za-z0-9$%'’.,\-]*/g)||[]).length;
+const NUM=/\$?\d[\d,.]*%?/g;
+function grade(t){const S=sents(t),n=wc(t);if(!n)return null;const sw=S.map(wc),avg=sw.reduce((a,b)=>a+b,0)/S.length;
+const fl=(t.match(FLRX)||[]).length,fr=fl/n*100,nums=(t.match(NUM)||[]).filter(x=>/\d/.test(x)).length,vg=S.filter(s=>VG.test(s)).length,vgr=S.length>1?vg/S.length:(VG.test(S[0])?1:0);
+const caps=(S.join(' ').match(/(?<=[a-z,;:]\s)[A-Z][A-Za-z0-9&-]+/g)||[]).length+(S.some(s=>/^[A-Z][a-z]+(?:'s)?\s/.test(s)&&!VG.test(s)&&!OPEN.test(s))?0:0);
+const f0=S[0],f0w=wc(f0),open=!OPEN.test(f0)&&!VG.test(f0)&&f0w>=6&&f0w<=32;
+const C=[];const add=(name,max,pts,state,msg)=>C.push({name,max,pts,state,msg});
+add('Leads with the answer',20,open?20:(f0w>=6&&f0w<=32?8:0),open?'p':(f0w>=6&&f0w<=32?'h':'f'),open?'The first sentence is a clear statement, not a warm-up.':OPEN.test(f0)||VG.test(f0)?'The first sentence is a warm-up or points back to something unseen. Start with the answer itself.':'The first sentence is '+(f0w<6?'too short to answer anything':'very long')+'. Aim for one clear sentence of about 8 to 25 words.');
+add('Short sentences',15,avg<=20?15:avg<=26?8:0,avg<=20?'p':avg<=26?'h':'f','Average sentence is '+avg.toFixed(0)+' words.'+(avg<=20?'':' Aim for 20 or fewer so each sentence can be lifted on its own.'));
+add('Specific facts',20,nums>=2?20:nums===1?10:0,nums>=2?'p':nums===1?'h':'f',nums?'Found '+nums+' number'+(nums>1?'s':'')+' (prices, counts, dates or percentages).'+(nums<2?' Add one more concrete figure if you have it.':''):'No numbers or concrete figures. Add real prices, counts, dates or percentages.');
+add('Stands on its own',15,vgr<=.1?15:vgr<=.3?8:0,vgr<=.1?'p':vgr<=.3?'h':'f',vg?vg+' of '+S.length+' sentences start with a vague word like "It" or "This". Name the subject so a quoted sentence still makes sense.':'No sentences depend on earlier ones to make sense.');
+add('Names the subject',10,caps>=1?10:0,caps>=1?'p':'f',caps>=1?'Names specific brands or things.':'No specific names found. Mention the brand, product or topic by name.');
+add('No fluff or hedging',10,fr<=1?10:fr<=3?5:0,fr<=1?'p':fr<=3?'h':'f',fl?'Found '+fl+' filler or hedge word'+(fl>1?'s':'')+' (marked in orange). Cut them or replace them with facts.':'No filler or hedging found.');
+add('Right size',10,n>=40&&n<=120?10:(n>=25&&n<40)||(n>120&&n<=200)?5:0,n>=40&&n<=120?'p':(n>=25&&n<40)||(n>120&&n<=200)?'h':'f',n+' words. A self-contained answer of about 40 to 120 words is easy to quote.');
+const score=C.reduce((a,c)=>a+c.pts,0);
+let best=S[0],bs=-Infinity;S.forEach((s,i)=>{const w=wc(s);let p=0;if(w>=8&&w<=28)p+=3;if(/\d/.test(s))p+=3;if(!VG.test(s))p+=2;if(!OPEN.test(s))p+=1;p-=(s.match(FLRX)||[]).length*2;if(i===0)p+=1;if(p>bs){bs=p;best=s}});
+return{C,score,n,S,best}}
+function mk(t){let h=esc(t);const marks=[];t.replace(FLRX,(m,_,i)=>{marks.push([i,i+m.length,'fl']);return m});t.replace(NUM,(m,i)=>{if(/\d/.test(m))marks.push([i,i+m.length,'nu']);return m});
+let off=0;const re=/[^.!?]+[.!?]+(?=\s|$)|[^.!?]+$/g;let m;while((m=re.exec(t))){const st=m[0].length-m[0].trimStart().length,s=m[0].trim(),mm=s.match(VG);if(mm)marks.push([m.index+st,m.index+st+mm[0].length,'vg'])}
+marks.sort((a,b)=>a[0]-b[0]);let out='',pos=0;marks.forEach(([a,b,c])=>{if(a<pos)return;out+=esc(t.slice(pos,a))+'<mark class="'+c+'">'+esc(t.slice(a,b))+'</mark>';pos=b});return out+esc(t.slice(pos))}
+function run(){const t=$('#t').value,r=grade(t);if(!r){$('#sc').textContent='–';$('#vd').textContent='Waiting for text';$('#arc').style.strokeDashoffset=100;$('#ch').innerHTML='<div class="dim">Paste or type an answer to see the checks.</div>';$('#hl').textContent='';$('#bq').textContent='Paste some text to see it.';$('#wc').textContent='';return}
+$('#sc').textContent=r.score;const lvl=r.score>=80?['Easy to quote','#84cfcc']:r.score>=55?['Needs work','#e0b878']:['Hard to quote','#e08a5c'];$('#vd').textContent=lvl[0];$('#vd').style.color=lvl[1];$('#arc').style.stroke=lvl[1];$('#arc').style.strokeDashoffset=100-r.score;
+$('#ch').innerHTML=r.C.map(c=>`<div class="ck"><span class="i ${c.state}">${c.state==='p'?'✓':c.state==='h'?'~':'✕'}</span><div><b>${c.name}</b><p>${esc(c.msg)}</p></div><span class="s">${c.pts}/${c.max}</span></div>`).join('');
+$('#hl').innerHTML=mk(t);$('#bq').textContent=r.best;$('#wc').textContent=r.n+' words · '+r.S.length+' sentence'+(r.S.length>1?'s':'')}
+$('#t').addEventListener('input',run);$('#e1').onclick=()=>{$('#t').value=W0;run()};$('#e2').onclick=()=>{$('#t').value=W1;run()};$('#cl').onclick=()=>{$('#t').value='';run();$('#t').focus()};
+$('#t').value=W0;run();
+</script></body></html>
